@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10111b" />
+    <title>بازی لایف</title>
+    <link rel="icon" href="assets/favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap"
+    />
+
+    <!-- Styles (order matters: later files override earlier ones) -->
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+    <link rel="stylesheet" href="css/themes.css" />
+  </head>
+  <body>
+    <div class="auth-gate" id="authGate">
+      <div class="auth-shell">
+        <section class="hero-main">
+          <div class="auth-brand">
+            <div class="brandmark"><i class="logo"></i></div>
+            بازی لایف
+          </div>
+          <div class="auth-hero">
+            <h1>زندگی‌ات را مثل یک بازی<br />لول به لول جلو ببر</h1>
+            <p>هر مأموریت، یک قدم به نسخه بهتر تو.</p>
+          </div>
+          <div class="auth-perks">
+            <div class="stat" style="--glow: var(--purple)">
+              <span class="stat-icon">⭐</span><b>XP و لول</b
+              ><small class="muted">با هر مأموریت رشد کن</small>
+            </div>
+            <div class="stat" style="--glow: var(--gold)">
+              <span class="stat-icon">💰</span><b>سکه و پاداش</b
+              ><small class="muted">برای خودت جایزه بخر</small>
+            </div>
+            <div class="stat" style="--glow: #70d6a1">
+              <span class="stat-icon">🔥</span><b>استریک</b
+              ><small class="muted">هر روز ادامه بده</small>
+            </div>
+          </div>
+        </section>
+        <form class="card auth-card" id="authForm" novalidate>
+          <div class="auth-head">
+            <div>
+              <h2 id="authTitle">خوش برگشتی 👋</h2>
+              <p id="authSub">برای ادامه بازی وارد حسابت شو.</p>
+            </div>
+            <div class="theme-wrap">
+              <button type="button" class="dot theme-btn" aria-label="انتخاب تم"></button>
+              <div class="theme-menu" hidden></div>
+            </div>
+          </div>
+          <div class="tabs">
+            <button type="button" class="active" id="authLoginTab">ورود</button
+            ><button type="button" id="authRegisterTab">ساخت حساب</button>
+          </div>
+          <div class="field register-only" hidden>
+            <label for="authName">نام بازیکن</label
+            ><input id="authName" maxlength="40" autocomplete="nickname" />
+          </div>
+          <div class="field">
+            <label for="authEmail">ایمیل</label
+            ><input
+              id="authEmail"
+              type="email"
+              dir="ltr"
+              autocomplete="email"
+              autocapitalize="none"
+              placeholder="you@example.com"
+            />
+          </div>
+          <div class="field">
+            <label for="authPassword">رمز عبور</label>
+            <div class="pass-wrap">
+              <input
+                id="authPassword"
+                type="password"
+                dir="ltr"
+                autocomplete="current-password"
+                placeholder="حداقل ۶ کاراکتر"
+              /><button type="button" class="iconbtn" id="authEye" aria-label="نمایش رمز">👁</button>
+            </div>
+          </div>
+          <div class="register-only" id="authAvatar" hidden></div>
+          <p class="auth-error" id="authError" role="alert"></p>
+          <button class="primary" id="authSubmit" disabled>در حال اتصال…</button>
+          <button type="button" class="auth-forgot" id="authForgot">رمزت را فراموش کرده‌ای؟</button>
+          <p class="auth-note">🔒 رمز عبورت با سرویس امن Firebase مدیریت می‌شود.</p>
+        </form>
+      </div>
+    </div>
+    <div class="app" id="lifeApp" style="visibility: hidden">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brandmark"><i class="logo"></i></div>
+          <div><b>بازی لایف</b></div>
+        </div>
+        <div class="nav-label">منوی اصلی</div>
+        <nav class="nav">
+          <button class="active" data-page="dashboard"><span>◈</span>داشبورد</button>
+          <button data-page="missions"><span>⚔</span>مأموریت‌ها</button>
+          <button data-page="shop"><span>♜</span>فروشگاه</button>
+          <button data-page="profiles" id="navProfiles" hidden>
+            <span>♙</span>مدیریت بازیکن‌ها</button
+          ><button data-page="settings"><span>⚙</span>تنظیمات</button>
+        </nav>
+        <div class="side-bottom">
+          <div class="nav-label">بازیکن فعال</div>
+          <button class="profile-switch" id="switchProfile">
+            <div class="avatar" id="sideAvatar">🧙</div>
+            <div><b id="sideName">محمد</b><small id="sideLevel">لول 1 · 0 XP</small></div>
+            <span class="chev">⌄</span>
+          </button>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <button class="iconbtn" id="menuBtn" title="باز و بسته کردن منو">☰</button>
+            <h1 class="page-title" id="pageTitle"></h1>
+          </div>
+          <div class="head-left">
+            <div class="top-actions">
+              <div class="theme-wrap">
+                <button class="dot theme-btn" id="themeBtn" aria-label="انتخاب تم"></button>
+                <div id="themeMenu" hidden></div>
+              </div>
+              <span class="date" id="todayLabel"></span
+              ><button class="ghostbtn" id="signOutBtn" onclick="auth.signOut()">خروج</button>
+            </div>
+          </div>
+        </header>
+
+        <section class="page active" id="page-dashboard">
+          <div class="grid stats">
+            <div class="stat" style="--glow: var(--purple)">
+              <div class="stat-top"><span>XP کل</span><span class="stat-icon">⭐</span></div>
+              <strong id="statXP">0</strong><small>XP کسب‌شده</small>
+            </div>
+            <div class="stat" style="--glow: var(--gold)">
+              <div class="stat-top"><span>موجودی سکه</span><span class="stat-icon">💰</span></div>
+              <strong id="statCoins">0</strong><small>قابل خرج کردن</small>
+            </div>
+            <div class="stat" style="--glow: #70d6a1">
+              <div class="stat-top"><span>استریک کلی</span><span class="stat-icon">🔥</span></div>
+              <strong id="statStreak">0 روز</strong
+              ><small id="streakMultiplier">ضریب سکه ×1.0</small>
+            </div>
+          </div>
+          <div class="hero">
+            <div class="hero-main">
+              <div class="hero-content">
+                <div class="big-avatar" id="heroAvatar">🧙</div>
+                <div>
+                  <div class="hero-name" id="heroName">محمد</div>
+                  <div class="hero-sub">هر مأموریت، یک قدم به نسخه بهتر تو.</div>
+                </div>
+                <div class="hero-level">
+                  <div class="eyebrow">پروفایل بازیکن</div>
+                  <b id="heroLevel"></b>
+                </div>
+              </div>
+              <div class="hero-progress">
+                <div class="progress-head">
+                  <span>پیشرفت تا لول بعدی</span><span id="heroProgressText">0 / 100 XP</span>
+                </div>
+                <div class="bar"><i id="heroBar" style="width: 0%"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="section-head">
+            <div>
+              <h2>شخصیت‌های من</h2>
+              <p>هر شخصیت، مسیر متفاوتی برای رشد توست.</p>
+            </div>
+            <div class="top-actions">
+              <select id="charSort" class="theme-select">
+                <option value="default">ترتیب ساخت</option>
+                <option value="xp">XP</option>
+                <option value="name">نام</option></select
+              ><button class="iconbtn dirbtn" id="charSortDir"></button
+              ><button class="linkbtn" id="addCharacter">＋ شخصیت جدید</button>
+            </div>
+          </div>
+          <div class="grid char-grid" id="characterGrid"></div>
+          <div class="grid two-col" style="margin-top: 20px">
+            <div class="card">
+              <div class="section-head" style="margin: 0 0 13px">
+                <div>
+                  <h2>مأموریت‌های شخصیت فعال</h2>
+                  <p>کارهای آماده برای انجام</p>
+                </div>
+                <button class="linkbtn" onclick="showPage('missions')">همه مأموریت‌ها ←</button>
+              </div>
+              <div class="mission-list" id="dashMissions"></div>
+            </div>
+            <div class="card">
+              <div class="section-head" style="margin: 0 0 13px">
+                <div>
+                  <h2>آخرین دستاوردها</h2>
+                  <p>رد پای پیشرفت تو</p>
+                </div>
+              </div>
+              <div id="activityList"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-missions">
+          <div class="toolbar">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+              <div class="tabs" id="missionTabs">
+                <button class="active" data-filter="all">همه</button
+                ><button data-filter="routine">روتین</button
+                ><button data-filter="once">یک‌باره</button
+                ><button data-filter="repeat">قابل تکرار</button>
+              </div>
+              <button class="ghostbtn" id="historyBtn">◷ تاریخچه انجام‌شده</button>
+            </div>
+            <button class="primary" id="addMission">＋ ساخت مأموریت</button>
+          </div>
+          <div class="char-switch" id="charSwitch">
+            <button class="card" id="charToggle">
+              <span id="missionCharacterName"></span><span>▾</span>
+            </button>
+            <div id="charMenu" hidden></div>
+          </div>
+          <div class="toolbar" id="histFilters" hidden>
+            <select id="histTime" class="theme-select">
+              <option value="0">همه زمان‌ها</option>
+              <option value="1">امروز</option>
+              <option value="7">۷ روز اخیر</option>
+              <option value="30">۳۰ روز اخیر</option></select
+            ><select id="histType" class="theme-select">
+              <option value="all">همه نوع‌ها</option>
+              <option value="routine">روتین</option>
+              <option value="once">یک‌باره</option>
+              <option value="repeat">قابل تکرار</option>
+            </select>
+          </div>
+          <div class="mission-grid" id="missionGrid"></div>
+        </section>
+
+        <section class="page" id="page-shop">
+          <div class="hero-main" style="min-height: auto; margin-bottom: 18px; padding: 20px 24px">
+            <div class="hero-content">
+              <div class="big-avatar" style="font-size: 35px">🪙</div>
+              <div>
+                <div class="eyebrow">کیف پول</div>
+                <div class="hero-name"><span id="shopCoins">0</span> سکه</div>
+                <div class="hero-sub">با تلاش در دنیای واقعی، برای خودت جایزه بخر.</div>
+              </div>
+            </div>
+          </div>
+          <div class="toolbar">
+            <div>
+              <div class="muted" style="font-size: 10px">
+                پاداش‌ها مشترک‌اند و به شخصیت خاصی تعلق ندارند.
+              </div>
+            </div>
+            <button class="primary" id="addReward">＋ افزودن پاداش</button>
+          </div>
+          <div class="toolbar" style="margin-top: 0">
+            <div class="tabs" id="shopFilters">
+              <button class="active" data-cat="all">همه دسته‌ها</button>
+            </div>
+            <div class="top-actions">
+              <select id="shopSort" class="theme-select">
+                <option value="cat">دسته‌بندی</option>
+                <option value="price">قیمت</option>
+                <option value="name">نام</option></select
+              ><button class="iconbtn dirbtn" id="shopSortDir"></button>
+            </div>
+          </div>
+          <div class="grid shop-grid" id="shopGrid"></div>
+          <div class="section-head">
+            <div>
+              <h2>تاریخچه خریدها</h2>
+              <p>چیزهایی که با تلاش خودت به دست آوردی.</p>
+            </div>
+          </div>
+          <div class="card" id="purchaseList"></div>
+        </section>
+
+        <section class="page" id="page-profiles">
+          <div class="toolbar">
+            <div>
+              <h2 style="font-size: 16px; margin: 0">بازیکن‌ها</h2>
+              <div class="muted" style="font-size: 10px">
+                هر بازیکن پیشرفت، شخصیت‌ها و کیف پول مستقل دارد.
+              </div>
+            </div>
+            <button class="primary" id="addProfile">＋ بازیکن جدید</button>
+          </div>
+          <div class="profile-list" id="profileList"></div>
+        </section>
+        <section class="page" id="page-settings">
+          <div class="card set-card">
+            <h3>🪪 شناسه حساب</h3>
+            <p class="muted" style="font-size: 11px" id="myEmail"></p>
+            <code id="myUid" dir="ltr" style="user-select: all; word-break: break-all"></code>
+          </div>
+          <div class="card set-card">
+            <h3>📶 لول‌ها</h3>
+            <div class="set-grid">
+              <div class="field">
+                <label><b>XP پایه لول بازیکن</b></label
+                ><small class="muted">XP لازم برای رفتن از لول 1 به 2.</small
+                ><input type="number" step="any" min="1" data-set="playerBase" />
+              </div>
+              <div class="field">
+                <label><b>افزایش XP هر لول بازیکن</b></label
+                ><small class="muted">به XP لازم هر لول بعدی اضافه می‌شود.</small
+                ><input type="number" step="any" min="0" data-set="playerStep" />
+              </div>
+              <div class="field">
+                <label><b>XP پایه لول شخصیت</b></label
+                ><small class="muted">XP لازم برای رسیدن شخصیت از لول 1 به 2.</small
+                ><input type="number" step="any" min="1" data-set="charBase" />
+              </div>
+              <div class="field">
+                <label><b>افزایش XP هر لول شخصیت</b></label
+                ><small class="muted">به XP لازم هر لول بعدی شخصیت اضافه می‌شود.</small
+                ><input type="number" step="any" min="0" data-set="charStep" />
+              </div>
+            </div>
+          </div>
+          <div class="card set-card">
+            <h3>🔥 استریک</h3>
+            <div class="set-grid">
+              <div class="field">
+                <label><b>حداقل XP روزانه برای استریک</b></label
+                ><small class="muted">روزی که این مقدار XP بگیری در استریک حساب می‌شود.</small
+                ><input type="number" step="any" min="1" data-set="streakMin" />
+              </div>
+              <div class="field">
+                <label><b>روزهای استریک برای هر ضریب</b></label
+                ><small class="muted">بعد از هر این تعداد روز پیاپی، ضریب سکه زیاد می‌شود.</small
+                ><input type="number" step="any" min="1" data-set="streakDays" />
+              </div>
+            </div>
+          </div>
+          <div class="card set-card">
+            <h3>🪙 ضریب سکه</h3>
+            <div class="set-grid">
+              <div class="field">
+                <label><b>ضریب پایه سکه</b></label
+                ><small class="muted">ضریب سکه بدون استریک (سکه = XP × ضریب).</small
+                ><input type="number" step="any" min="0.1" data-set="multBase" />
+              </div>
+              <div class="field">
+                <label><b>میزان افزایش ضریب</b></label
+                ><small class="muted">مقداری که در هر مرحله به ضریب اضافه می‌شود.</small
+                ><input type="number" step="any" min="0" data-set="multStep" />
+              </div>
+              <div class="field">
+                <label><b>کاهش ضریب هر روز بدون استریک</b></label
+                ><small class="muted"
+                  >به ازای هر روزی که استریک ثبت نشود از ضریب سکه کم می‌شود (تا صفر).</small
+                ><input type="number" step="any" min="0" data-set="multPenalty" />
+              </div>
+              <div class="field">
+                <label><b>ضریب شروع دوباره</b></label
+                ><small class="muted"
+                  >اگر ضریب صفر شده باشد، با اولین روز استریک از این مقدار شروع می‌شود.</small
+                ><input type="number" step="any" min="0" data-set="multRestart" />
+              </div>
+            </div>
+          </div>
+          <button class="ghostbtn" id="resetSettings">بازگشت به پیش‌فرض</button>
+          <div class="card" style="margin-top: 18px">
+            <b>💾 ورود و خروج اطلاعات</b>
+            <p class="muted" style="font-size: 11px">
+              اطلاعات در حساب ابری خودت ذخیره می‌شود. از فایل JSON برای پشتیبان‌گیری یا انتقال
+              اطلاعات استفاده کن.
+            </p>
+            <button class="ghostbtn" id="exportBtn">خروجی اطلاعات ↓</button>
+            <button class="ghostbtn" id="importBtn">ورود اطلاعات ↑</button
+            ><input type="file" id="importFile" accept=".json" hidden />
+          </div>
+        </section>
+      </main>
+    </div>
+    <div class="modal-back" id="modalBack">
+      <div class="modal">
+        <div class="modal-head">
+          <h2 id="modalTitle">فرم</h2>
+          <button class="close" id="modalClose">✕</button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+    <!-- App code (order matters: every file may use the ones above it) -->
+    <script src="js/config.js"></script>
+    <script src="js/firebase.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/seed.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/ui/modal.js"></script>
+    <script src="js/ui/shell.js"></script>
+    <script src="js/ui/sorting.js"></script>
+    <script src="js/ui/dashboard.js"></script>
+    <script src="js/ui/missions.js"></script>
+    <script src="js/ui/shop.js"></script>
+    <script src="js/ui/profiles.js"></script>
+    <script src="js/ui/settings.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cloud.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

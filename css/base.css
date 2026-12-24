@@ -1,0 +1,123 @@
+/* Reset, body and global helpers */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background:
+    radial-gradient(
+      ellipse at 85% -10%,
+      var(--glow1, color-mix(in srgb, var(--purple) 33%, transparent)),
+      transparent 38%
+    ),
+    radial-gradient(ellipse at 5% 40%, var(--glow2, #1d536033), transparent 30%), var(--bg);
+  color: var(--text);
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  min-height: 100vh;
+}
+button {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  color: inherit;
+}
+.grid {
+  display: grid;
+}
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.section-head p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 3px 0 0;
+}
+.empty {
+  padding: 25px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+.muted {
+  color: var(--muted);
+}
+.page {
+  display: none;
+}
+.page.active {
+  display: block;
+  animation: fade 0.25s ease;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.toolbar {
+  justify-content: space-between;
+  margin: 18px 0;
+}
+@media (max-width: 950px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .stats {
+    gap: 9px;
+  }
+  .section-head {
+    margin-top: 20px;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 600px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
+.stats {
+  margin-bottom: 18px;
+}
+.grid {
+  gap: 14px;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.section-head {
+  margin: 22px 0 12px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.section-head h2 {
+  font-size: 15px;
+  margin: 0;
+}

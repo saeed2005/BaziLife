@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// Paste this in Firebase Console → Firestore Database → Rules.
+// Every account can read and write only its own document.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

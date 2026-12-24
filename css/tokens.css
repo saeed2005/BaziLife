@@ -1,0 +1,21 @@
+/* Design tokens: base colors and sizes (theme colors override them in themes.css) */
+:root {
+  --bg: #0e1018;
+  --panel: #171a27;
+  --panel2: #1d2131;
+  --line: #292e40;
+  --muted: #9299b2;
+  --text: #f4f3fa;
+  --gold: #f3c76a;
+  --gold2: #e8a93f;
+  --purple: #9b83ff;
+  --cyan: #6bd6d1;
+  --green: #70d6a1;
+  --red: #ff7f8b;
+  --shadow: 0 18px 60px #0005;
+}
+:root {
+  --r: 16px;
+  --rc: 10px;
+  --h: 38px;
+}

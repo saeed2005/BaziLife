@@ -1,0 +1,131 @@
+/* Color themes (body[data-theme=...]) */
+body[data-theme="purple"] {
+  --bg: #0f0d18;
+  --panel: color-mix(in srgb, #0f0d18, #a78bfa 7%);
+  --panel2: color-mix(in srgb, #0f0d18, #a78bfa 12%);
+  --line: color-mix(in srgb, #0f0d18, #a78bfa 24%);
+  --gold: #a78bfa;
+  --gold2: #6c3aed;
+  --purple: #6c3aed;
+  --cyan: #f472b6;
+  --on: #fff;
+  --glow1: #6c3aed33;
+  --glow2: #a78bfa18;
+}
+body[data-theme="blue"] {
+  --bg: #0a101c;
+  --panel: color-mix(in srgb, #0a101c, #38bdf8 7%);
+  --panel2: color-mix(in srgb, #0a101c, #38bdf8 12%);
+  --line: color-mix(in srgb, #0a101c, #38bdf8 24%);
+  --gold: #38bdf8;
+  --gold2: #2563eb;
+  --purple: #2563eb;
+  --cyan: #0ea5e9;
+  --on: #fff;
+  --glow1: #2563eb33;
+  --glow2: #38bdf818;
+}
+body[data-theme="forest"] {
+  --bg: #0a120d;
+  --panel: color-mix(in srgb, #0a120d, #86efac 7%);
+  --panel2: color-mix(in srgb, #0a120d, #86efac 12%);
+  --line: color-mix(in srgb, #0a120d, #86efac 24%);
+  --gold: #86efac;
+  --gold2: #16a34a;
+  --purple: #16a34a;
+  --cyan: #84cc16;
+  --on: #fff;
+  --glow1: #16a34a33;
+  --glow2: #86efac18;
+}
+body[data-theme="orange"] {
+  --bg: #140e0a;
+  --panel: color-mix(in srgb, #140e0a, #fdba74 7%);
+  --panel2: color-mix(in srgb, #140e0a, #fdba74 12%);
+  --line: color-mix(in srgb, #140e0a, #fdba74 24%);
+  --gold: #fdba74;
+  --gold2: #f97316;
+  --purple: #f97316;
+  --cyan: #facc15;
+  --on: #1a0f05;
+  --glow1: #f9731633;
+  --glow2: #fdba7418;
+}
+body[data-theme="rose"] {
+  --bg: #150b0f;
+  --panel: color-mix(in srgb, #150b0f, #fb7185 7%);
+  --panel2: color-mix(in srgb, #150b0f, #fb7185 12%);
+  --line: color-mix(in srgb, #150b0f, #fb7185 24%);
+  --gold: #fb7185;
+  --gold2: #e11d48;
+  --purple: #e11d48;
+  --cyan: #f9a8d4;
+  --on: #fff;
+  --glow1: #e11d4833;
+  --glow2: #fb718518;
+}
+body[data-theme="teal"] {
+  --bg: #091313;
+  --panel: color-mix(in srgb, #091313, #5eead4 7%);
+  --panel2: color-mix(in srgb, #091313, #5eead4 12%);
+  --line: color-mix(in srgb, #091313, #5eead4 24%);
+  --gold: #5eead4;
+  --gold2: #14b8a6;
+  --purple: #14b8a6;
+  --cyan: #a7f3d0;
+  --on: #04201d;
+  --glow1: #14b8a633;
+  --glow2: #5eead418;
+}
+body[data-theme="amber"] {
+  --bg: #120e08;
+  --panel: color-mix(in srgb, #120e08, #fbbf24 7%);
+  --panel2: color-mix(in srgb, #120e08, #fbbf24 12%);
+  --line: color-mix(in srgb, #120e08, #fbbf24 24%);
+  --gold: #fbbf24;
+  --gold2: #d97706;
+  --purple: #d97706;
+  --cyan: #fef3c7;
+  --on: #1c1203;
+  --glow1: #d9770633;
+  --glow2: #fbbf2418;
+}
+body[data-theme="indigo"] {
+  --bg: #0c0d18;
+  --panel: color-mix(in srgb, #0c0d18, #818cf8 7%);
+  --panel2: color-mix(in srgb, #0c0d18, #818cf8 12%);
+  --line: color-mix(in srgb, #0c0d18, #818cf8 24%);
+  --gold: #818cf8;
+  --gold2: #4f46e5;
+  --purple: #4f46e5;
+  --cyan: #c7d2fe;
+  --on: #fff;
+  --glow1: #4f46e533;
+  --glow2: #818cf818;
+}
+body[data-theme="slate"] {
+  --bg: #0e1014;
+  --panel: color-mix(in srgb, #0e1014, #94a3b8 7%);
+  --panel2: color-mix(in srgb, #0e1014, #94a3b8 12%);
+  --line: color-mix(in srgb, #0e1014, #94a3b8 24%);
+  --gold: #94a3b8;
+  --gold2: #475569;
+  --purple: #475569;
+  --cyan: #e2e8f0;
+  --on: #fff;
+  --glow1: #47556933;
+  --glow2: #94a3b818;
+}
+body[data-theme="mint"] {
+  --bg: #08120f;
+  --panel: color-mix(in srgb, #08120f, #34d399 7%);
+  --panel2: color-mix(in srgb, #08120f, #34d399 12%);
+  --line: color-mix(in srgb, #08120f, #34d399 24%);
+  --gold: #34d399;
+  --gold2: #059669;
+  --purple: #059669;
+  --cyan: #a7f3d0;
+  --on: #fff;
+  --glow1: #05966933;
+  --glow2: #34d39918;
+}

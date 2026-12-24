@@ -1,0 +1,498 @@
+/* Page-specific styles: dashboard, missions, shop, profiles, settings */
+.hero {
+  display: grid;
+  gap: 17px;
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 19px;
+}
+.hero-name {
+  font-size: 23px;
+  font-weight: 800;
+}
+.hero-sub {
+  color: #b4b1cc;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.hero-progress {
+  margin-top: 22px;
+  position: relative;
+  z-index: 1;
+}
+.char-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.char-card {
+  padding: 17px;
+  position: relative;
+  cursor: pointer;
+  transition: 0.2s;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, var(--panel2), var(--panel2));
+  border-radius: 18px;
+}
+.char-card:hover {
+  transform: translateY(-3px);
+  border-color: #6e629d;
+}
+.char-card.selected {
+  border-color: var(--gold);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--gold) 20%, transparent),
+    0 12px 35px #0003;
+}
+.char-card .char-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.char-icon {
+  width: 47px;
+  height: 47px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  background: color-mix(in srgb, var(--purple) 13%, transparent);
+}
+.char-card h3 {
+  margin: 0;
+  font-size: 14px;
+}
+.char-card small {
+  color: var(--muted);
+  font-size: 10px;
+}
+.char-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #c5c8d8;
+  font-size: 10px;
+  margin: 17px 0 7px;
+}
+.char-card .bar {
+  height: 6px;
+}
+.two-col {
+  grid-template-columns: 1.15fr 0.85fr;
+}
+.mission-list {
+  display: grid;
+  gap: 9px;
+}
+.mission-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px;
+  background: #ffffff06;
+  border: 1px solid #ffffff0b;
+  border-radius: 13px;
+}
+.mission-check {
+  width: 25px;
+  height: 25px;
+  border: 1px solid #626982;
+  border-radius: 8px;
+  background: transparent;
+  color: transparent;
+  flex-shrink: 0;
+}
+.mission-check.done {
+  background: #70d6a1;
+  color: var(--panel2);
+  border-color: #70d6a1;
+}
+.mission-info {
+  min-width: 0;
+  flex: 1;
+}
+.mission-info b {
+  font-size: 12px;
+  display: block;
+}
+.mission-info small {
+  color: var(--muted);
+  font-size: 10px;
+}
+.reward-xp {
+  color: var(--gold);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.mission-card {
+  padding: 16px;
+  background: linear-gradient(145deg, var(--panel2), var(--panel2));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.mission-card.done {
+  opacity: 0.58;
+}
+.mission-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.mission-card h3 {
+  font-size: 13px;
+  margin: 0 0 4px;
+}
+.mission-card p {
+  font-size: 10px;
+  color: var(--muted);
+  margin: 0;
+}
+.mission-card .xp {
+  margin-right: auto;
+  color: var(--gold);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.mission-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.shop-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.shop-item {
+  overflow: hidden;
+  padding: 0;
+}
+.shop-art {
+  height: 115px;
+  display: grid;
+  place-items: center;
+  font-size: 47px;
+  background:
+    radial-gradient(
+      circle at 50% 70%,
+      color-mix(in srgb, var(--purple) 40%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--panel2), var(--purple) 20%),
+      color-mix(in srgb, var(--panel2), var(--purple) 20%)
+    );
+}
+.shop-body {
+  padding: 15px;
+}
+.shop-body h3 {
+  font-size: 13px;
+  margin: 0;
+}
+.shop-body p {
+  font-size: 10px;
+  color: var(--muted);
+  min-height: 30px;
+}
+.shop-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.price {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+}
+.profile-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+.profile-card {
+  padding: 17px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.profile-card .avatar {
+  width: 50px;
+  height: 50px;
+  font-size: 25px;
+}
+.profile-card .grow {
+  flex: 1;
+}
+.profile-card h3 {
+  margin: 0;
+  font-size: 14px;
+}
+.profile-card small {
+  color: var(--muted);
+  font-size: 10px;
+}
+@media (max-width: 950px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .char-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .shop-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .hero-content {
+    gap: 12px;
+  }
+  .hero-name {
+    font-size: 19px;
+  }
+  .char-grid,
+  .two-col,
+  .mission-grid,
+  .shop-grid,
+  .profile-list {
+    grid-template-columns: 1fr;
+  }
+}
+.history-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.history-row:last-child {
+  border-bottom: 0;
+}
+.freq-wrap.hidden {
+  display: none;
+}
+.hero {
+  grid-template-columns: 1fr;
+}
+.hero-level {
+  margin-right: auto;
+  text-align: left;
+  position: relative;
+}
+.hero-level b {
+  font-size: 36px;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.char-lv {
+  margin-right: auto;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.char-card h3 .tag {
+  margin-right: 6px;
+}
+.char-switch {
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+.char-switch .iconbtn {
+  font-size: 22px;
+}
+#missionCharacterName {
+  font-weight: 800;
+  font-size: 16px;
+}
+.icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 6px;
+  overflow: auto;
+}
+.icons button {
+  font-size: 21px;
+  padding: 5px;
+  background: #ffffff0a;
+  border: 1px solid transparent;
+  border-radius: 9px;
+}
+.icons button.on {
+  border-color: var(--gold);
+  background: #ffffff20;
+}
+.set-grid {
+  display: grid;
+}
+.set-grid .field {
+  grid-template-rows: auto 1fr auto;
+}
+#shopFilters {
+  flex-wrap: wrap;
+}
+#shopFilters [data-cat]:not([data-cat="all"]) {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+@media (max-width: 600px) {
+  .hero-level b {
+    font-size: 24px;
+  }
+  .hero-content {
+    flex-wrap: wrap;
+  }
+}
+.char-switch {
+  display: block;
+  position: relative;
+  margin-bottom: 15px;
+}
+#charToggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#charMenu {
+  position: absolute;
+  top: calc(100% + 5px);
+  right: 0;
+  left: 0;
+  z-index: 8;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 6px;
+  max-height: 260px;
+  overflow: auto;
+  box-shadow: var(--shadow);
+}
+#charMenu button {
+  display: block;
+  width: 100%;
+  text-align: right;
+  background: none;
+  padding: 10px 12px;
+  border-radius: 9px;
+}
+#charMenu button:hover,
+#charMenu button.on {
+  background: #ffffff14;
+}
+.icons {
+  max-height: 210px;
+}
+.char-card,
+.mission-card,
+.shop-card {
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.char-card,
+.mission-card,
+.shop-card {
+  background: var(--panel);
+}
+.char-card,
+.mission-card {
+  padding: 18px;
+}
+.hero {
+  margin-bottom: 18px;
+}
+#shopFilters {
+  height: auto;
+  min-height: var(--h);
+}
+#shopFilters button {
+  height: 30px;
+}
+.set-card h3 {
+  font-size: 15px;
+  margin: 0;
+}
+.char-icon {
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.char-top {
+  align-items: center;
+}
+.char-top > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.char-lv {
+  font-size: 17px;
+}
+.char-card,
+.mission-card {
+  display: flex;
+  flex-direction: column;
+}
+.mission-card-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.reward-xp,
+.xp {
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+}
+.char-switch {
+  padding: 0;
+}
+#charToggle {
+  height: 48px;
+  padding: 0 18px;
+  margin: 0;
+  border-radius: var(--rc);
+}
+.set-card {
+  margin-bottom: 14px;
+}
+.set-card h3 {
+  margin-bottom: 14px;
+}
+.set-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+.set-grid .field {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  align-content: space-between;
+}
+.set-grid .field small {
+  font-size: 11px;
+}
+.set-grid input {
+  width: 100%;
+}
+@media (max-width: 600px) {
+  .set-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.shop-card,
+.shop-card.card {
+  padding: 0;
+  overflow: hidden;
+}
+@media (max-width: 600px) {
+  #shopFilters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+}
