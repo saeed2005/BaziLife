@@ -67,12 +67,13 @@ const REWARDS =
     " ",
   );
 const AUTH_ERRORS = {
-  "auth/email-already-in-use": "این ایمیل قبلاً حساب دارد. وارد شو.",
-  "auth/invalid-email": "فرمت ایمیل معتبر نیست.",
+  "auth/email-already-in-use": "این نام کاربری قبلاً گرفته شده. یکی دیگر انتخاب کن.",
+  "auth/invalid-email": "نام کاربری معتبر نیست.",
   "auth/weak-password": "رمز عبور باید حداقل ۶ کاراکتر باشد.",
-  "auth/user-not-found": "ایمیل یا رمز عبور اشتباه است.",
-  "auth/wrong-password": "ایمیل یا رمز عبور اشتباه است.",
-  "auth/invalid-credential": "ایمیل یا رمز عبور اشتباه است.",
+  "auth/user-not-found": "نام کاربری یا رمز عبور اشتباه است.",
+  "auth/wrong-password": "نام کاربری یا رمز عبور اشتباه است.",
+  "auth/invalid-credential": "نام کاربری یا رمز عبور اشتباه است.",
   "auth/too-many-requests": "تلاش‌های زیاد. کمی بعد دوباره امتحان کن.",
+  "auth/operation-not-allowed": "ورود با نام کاربری هنوز در Firebase فعال نشده (Email/Password).",
   "auth/network-request-failed": "اتصال اینترنت یا دسترسی به Firebase را بررسی کن.",
 };

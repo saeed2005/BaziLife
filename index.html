@@ -65,19 +65,16 @@
             <button type="button" class="active" id="authLoginTab">ورود</button
             ><button type="button" id="authRegisterTab">ساخت حساب</button>
           </div>
-          <div class="field register-only" hidden>
-            <label for="authName">نام بازیکن</label
-            ><input id="authName" maxlength="40" autocomplete="nickname" />
-          </div>
           <div class="field">
-            <label for="authEmail">ایمیل</label
+            <label for="authUser">نام کاربری (انگلیسی)</label
             ><input
-              id="authEmail"
-              type="email"
+              id="authUser"
               dir="ltr"
-              autocomplete="email"
+              autocomplete="username"
               autocapitalize="none"
-              placeholder="you@example.com"
+              spellcheck="false"
+              maxlength="20"
+              placeholder="مثلاً ali_2024"
             />
           </div>
           <div class="field">
@@ -92,11 +89,9 @@
               /><button type="button" class="iconbtn" id="authEye" aria-label="نمایش رمز">👁</button>
             </div>
           </div>
-          <div class="register-only" id="authAvatar" hidden></div>
           <p class="auth-error" id="authError" role="alert"></p>
           <button class="primary" id="authSubmit" disabled>در حال اتصال…</button>
-          <button type="button" class="auth-forgot" id="authForgot">رمزت را فراموش کرده‌ای؟</button>
-          <p class="auth-note">🔒 رمز عبورت با سرویس امن Firebase مدیریت می‌شود.</p>
+          <p class="auth-note">🔒 رمزت امن ذخیره می‌شود. آن را یادت نگه‌دار؛ بازیابی خودکار ندارد.</p>
         </form>
       </div>
     </div>
@@ -306,6 +301,22 @@
           <div class="profile-list" id="profileList"></div>
         </section>
         <section class="page" id="page-settings">
+          <div class="card set-card" id="ownerTools" hidden>
+            <h3>🔑 تغییر رمز بازیکن (فقط مالک)</h3>
+            <p class="muted" style="font-size: 11px">
+              رمز قبلی قابل مشاهده نیست؛ یک رمز جدید بگذار و به خود بازیکن بده.
+            </p>
+            <div class="field">
+              <label><b>نام کاربری بازیکن</b></label
+              ><input id="ownerResetUser" dir="ltr" autocomplete="off" placeholder="مثلاً ali_2024" />
+            </div>
+            <div class="field">
+              <label><b>رمز جدید</b></label
+              ><input id="ownerResetPass" dir="ltr" autocomplete="new-password" placeholder="حداقل ۶ کاراکتر" />
+            </div>
+            <button class="primary" id="ownerResetBtn" type="button">تغییر رمز</button>
+            <p id="ownerResetMsg" style="font-size: 11px; margin: 8px 0 0"></p>
+          </div>
           <div class="card set-card">
             <h3>🪪 شناسه حساب</h3>
             <p class="muted" style="font-size: 11px" id="myEmail"></p>
@@ -423,6 +434,7 @@
     <script src="js/ui/shop.js"></script>
     <script src="js/ui/profiles.js"></script>
     <script src="js/ui/settings.js"></script>
+    <script src="js/ui/owner.js"></script>
     <script src="js/auth.js"></script>
     <script src="js/cloud.js"></script>
     <script src="js/main.js"></script>

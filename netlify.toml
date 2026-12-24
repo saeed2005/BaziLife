@@ -1,6 +1,10 @@
-# Static site: no build step. Netlify serves this folder as is.
+# Static site (no build step) + one serverless function for owners.
 [build]
   publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
 
 [[headers]]
   for = "/*"

@@ -1,10 +1,7 @@
 /* Cloud sync with Firestore: load/create the account data after login. */
 function newPlayerState(user) {
   const s = migrate(seed()),
-    info = window.__newPlayer || {
-      name: user.email.split("@")[0],
-      avatar: "🧙",
-    },
+    info = { name: usernameOf(user), avatar: "🧙" },
     c = uid();
   s.current = user.uid;
   s.profiles = [
@@ -53,13 +50,15 @@ async function startLife(user) {
       state = newPlayerState(user);
       await ref.set({
         state: state,
+        username: usernameOf(user),
         createdAt: firebase.firestore.FieldValue.serverTimestamp(),
       });
     }
     cloudReady = true;
     $("navProfiles").hidden = !isOwner();
+    $("ownerTools").hidden = !isOwner();
     $("myUid").textContent = user.uid;
-    $("myEmail").textContent = user.email;
+    $("myEmail").textContent = "@" + usernameOf(user);
     $("authForm").reset();
     setAuthMode("login");
     render();

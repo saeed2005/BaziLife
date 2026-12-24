@@ -1,0 +1,9 @@
+{
+  "name": "life-rpg-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Life RPG – static site + one Netlify function (owner password reset).",
+  "dependencies": {
+    "firebase-admin": "^12.7.0"
+  }
+}

@@ -1,4 +1,13 @@
-/* Login / register form (screen only; session handling is in cloud.js). */
+/* Login / register form (screen only; session handling is in cloud.js).
+ *
+ * Accounts are username + password. Firebase Auth needs an email, so the username is turned
+ * into a private fake address (nobody ever receives mail there). Firebase keeps emails unique,
+ * which is what makes usernames unique. */
+const USERNAME_DOMAIN = "lifegame.example.com";
+const usernameToEmail = (name) => `${name}@${USERNAME_DOMAIN}`;
+const usernameOf = (user) => (user.email || "").split("@")[0];
+const validUsername = (name) => /^[a-z0-9_]{3,20}$/.test(name);
+
 const authLabel = () => (authMode === "login" ? "ورود به بازی" : "ساخت حساب و شروع");
 function authMessage(text, ok) {
   $("authError").textContent = text;
@@ -10,14 +19,12 @@ function authBusy(on) {
 }
 function setAuthMode(mode) {
   authMode = mode;
-  let reg = mode === "register";
+  const reg = mode === "register";
   $("authLoginTab").classList.toggle("active", !reg);
   $("authRegisterTab").classList.toggle("active", reg);
-  document.querySelectorAll(".register-only").forEach((x) => (x.hidden = !reg));
-  $("authForgot").hidden = reg;
   $("authTitle").textContent = reg ? "بازیکن جدید ✨" : "خوش برگشتی 👋";
   $("authSub").textContent = reg
-    ? "حسابت را بساز و از لول 1 شروع کن."
+    ? "یک نام کاربری و رمز انتخاب کن؛ همین."
     : "برای ادامه بازی وارد حسابت شو.";
   $("authPassword").autocomplete = reg ? "new-password" : "current-password";
   $("authSubmit").textContent = authLabel();
@@ -25,50 +32,31 @@ function setAuthMode(mode) {
 }
 $("authLoginTab").onclick = () => setAuthMode("login");
 $("authRegisterTab").onclick = () => setAuthMode("register");
-$("authAvatar").innerHTML = iconField("آواتار", "🧙", PEOPLE);
 $("authEye").onclick = () => {
-  let i = $("authPassword");
+  const i = $("authPassword");
   i.type = i.type === "password" ? "text" : "password";
 };
 const authFail = (e) => authMessage(AUTH_ERRORS[e.code] || "خطا: " + e.message);
 $("authForm").onsubmit = async (e) => {
   e.preventDefault();
-  const email = $("authEmail").value.trim(),
-    password = $("authPassword").value,
-    name = $("authName").value.trim();
+  const username = $("authUser").value.trim().toLowerCase(),
+    password = $("authPassword").value;
   authMessage("");
-  if (authMode === "register" && !name) {
-    authMessage("نام بازیکن را وارد کن.");
+  if (!validUsername(username)) {
+    authMessage("نام کاربری باید ۳ تا ۲۰ حرف انگلیسی، عدد یا _ باشد (بدون فاصله).");
     return;
   }
-  if (!email || password.length < 6) {
-    authMessage("ایمیل معتبر و رمز عبور حداقل ۶ کاراکتری وارد کن.");
+  if (password.length < 6) {
+    authMessage("رمز عبور باید حداقل ۶ کاراکتر باشد.");
     return;
   }
   authBusy(true);
   try {
-    if (authMode === "register") {
-      window.__newPlayer = {
-        name,
-        avatar: document.querySelector("#authAvatar [name]").value,
-      };
-      await auth.createUserWithEmailAndPassword(email, password);
-    } else await auth.signInWithEmailAndPassword(email, password);
+    const email = usernameToEmail(username);
+    if (authMode === "register") await auth.createUserWithEmailAndPassword(email, password);
+    else await auth.signInWithEmailAndPassword(email, password);
   } catch (err) {
     authFail(err);
   }
   authBusy(false);
-};
-$("authForgot").onclick = async () => {
-  const email = $("authEmail").value.trim();
-  if (!email) {
-    authMessage("اول ایمیلت را بنویس.");
-    return;
-  }
-  try {
-    await auth.sendPasswordResetEmail(email);
-    authMessage("اگر این ایمیل حساب داشته باشد، لینک تغییر رمز برایش فرستاده می‌شود.", true);
-  } catch (err) {
-    authFail(err);
-  }
 };
