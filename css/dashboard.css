@@ -1,0 +1,647 @@
+/* Dashboard redesign: hero art, stat cards, player profile, mission path, character cards.
+   Replace the placeholders by dropping images into assets/:
+     hero-bg.jpg        wide background (top of the dashboard)
+     hero-character.png transparent PNG, placed bottom-left
+   Avatars / character icons can also be image paths such as "assets/avatars/king.png". */
+
+:root {
+  --topbar-h: 72px;
+  --pad: clamp(18px, 4vw, 55px);
+}
+@media (max-width: 600px) {
+  :root {
+    --pad: 14px;
+  }
+}
+.glass,
+.dstat,
+.dprofile,
+.path-card,
+.dchar {
+  background: color-mix(in srgb, var(--panel) 66%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in srgb, var(--purple) 38%, var(--line));
+  border-radius: 20px;
+  box-shadow:
+    0 12px 40px #0006,
+    inset 0 1px 0 #ffffff12;
+}
+
+/* ---------- hero artwork (behind the top bar and the first cards) ---------- */
+#page-dashboard {
+  position: relative;
+}
+.hero-art {
+  position: absolute;
+  z-index: 0;
+  top: calc(-1 * (var(--topbar-h) + 12px));
+  left: calc(-1 * var(--pad));
+  right: calc(-1 * var(--pad));
+  height: 600px;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+.hero-art-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 74% 26%, #ffffff30 0 2.2%, transparent 2.6%),
+    radial-gradient(ellipse at 72% 22%, color-mix(in srgb, var(--purple) 55%, transparent), transparent 55%),
+    radial-gradient(ellipse at 20% 80%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 55%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg), var(--purple) 28%), var(--bg));
+  background-size: cover;
+  background-position: center;
+}
+.hero-art.has-bg .hero-art-bg {
+  background-color: var(--bg);
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+.hero-art-char {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 100%;
+  width: 46%;
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: contain;
+}
+.hero-art:not(.has-char) .hero-art-char::after {
+  content: "👑";
+  position: absolute;
+  left: 9%;
+  bottom: 18%;
+  font-size: 190px;
+  line-height: 1;
+  opacity: 0.22;
+  filter: drop-shadow(0 0 40px var(--purple));
+}
+.dash-top,
+.path-card,
+.dchar-head,
+.dchars {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- top: stats + profile on the right, art space on the left ---------- */
+.dash-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 24px;
+  min-height: 330px;
+  align-items: start;
+}
+.dash-info {
+  display: grid;
+  gap: 16px;
+}
+.dstats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.dstat {
+  padding: 16px 18px;
+  position: relative;
+  overflow: hidden;
+}
+.dstat::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--glow, var(--purple)) 26%, transparent), transparent 55%);
+  pointer-events: none;
+}
+.dstat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d8d4ee;
+  font-size: 13px;
+}
+.dstat-icon {
+  font-size: 30px;
+  line-height: 1;
+  filter: drop-shadow(0 0 10px var(--glow, var(--purple)));
+}
+.dstat strong {
+  display: block;
+  font-size: 34px;
+  font-weight: 800;
+  margin: 8px 0 2px;
+}
+.dstat small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.dprofile {
+  padding: 18px 22px;
+}
+.dprofile-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.dprofile-avatar {
+  width: 78px;
+  height: 78px;
+  flex: 0 0 78px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 44px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--purple), color-mix(in srgb, var(--panel2), var(--purple) 25%));
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--purple) 45%, transparent);
+}
+.dprofile-avatar img,
+.avatar img,
+.dchar-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  display: block;
+}
+.dprofile-info {
+  flex: 1;
+  min-width: 0;
+}
+.dprofile-name {
+  font-size: 24px;
+  font-weight: 800;
+}
+.dprofile-sub {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+.dprofile-level {
+  text-align: left;
+  display: grid;
+  gap: 0;
+}
+.dprofile-level span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.dprofile-level b {
+  font-size: 40px;
+  line-height: 1.15;
+  background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--gold), var(--purple) 40%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dprofile-progress {
+  margin-top: 14px;
+}
+.dprofile-progress .progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #cfcbe6;
+  margin-bottom: 7px;
+}
+
+/* ---------- mission path ---------- */
+.path-card {
+  margin-top: 8px;
+  padding: 18px 22px 12px;
+}
+.path-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.path-head h2 {
+  margin: 0;
+  font-size: 17px;
+}
+.path-head p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+.pill {
+  background: color-mix(in srgb, var(--panel2) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--purple) 45%, var(--line));
+  color: #e4e0f8;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 12px;
+  height: auto;
+  margin: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pill:hover {
+  background: color-mix(in srgb, var(--purple) 30%, transparent);
+}
+select.pill {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-inline: 14px;
+}
+.path-scroll {
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+.path-inner {
+  position: relative;
+  height: 230px;
+  width: 100%;
+}
+.path-inner svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 230px;
+  overflow: visible;
+}
+.path-inner path {
+  fill: none;
+  stroke-linecap: round;
+}
+.path-inner .line {
+  stroke: color-mix(in srgb, var(--gold), #fff 35%);
+  stroke-width: 2.5;
+}
+.path-inner .glow {
+  stroke: var(--purple);
+  stroke-width: 9;
+  opacity: 0.55;
+  filter: blur(5px);
+}
+.station {
+  position: absolute;
+  width: 100px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+  padding: 0;
+  color: inherit;
+  text-align: center;
+}
+button.station {
+  cursor: pointer;
+}
+button.station:hover .st-icon {
+  transform: translateY(-4px) scale(1.06);
+}
+.st-icon {
+  font-size: 44px;
+  height: 56px;
+  line-height: 56px;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--purple) 80%, transparent));
+  transition: 0.2s;
+}
+.st-base {
+  width: 78px;
+  height: 26px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--purple) 55%, #6b5a8a), #2b2240 72%);
+  border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
+  box-shadow:
+    0 8px 16px #0009,
+    0 0 18px color-mix(in srgb, var(--purple) 45%, transparent);
+}
+.st-title {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #e4e0f8;
+}
+.st-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.st-title small {
+  display: block;
+  color: var(--gold);
+  font-size: 10px;
+}
+.st-check {
+  position: absolute;
+  top: -2px;
+  right: 22px;
+  z-index: 3;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 12px;
+  background: #22c55e;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 12px #22c55e99;
+}
+.st-undo {
+  position: absolute;
+  top: 0;
+  left: 18px;
+  z-index: 3;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.station.done .st-base {
+  border-color: #22c55e;
+  box-shadow:
+    0 8px 16px #0009,
+    0 0 18px #22c55e66;
+}
+.station.start .st-title,
+.station.goal .st-title {
+  color: var(--muted);
+}
+.station.goal.reached .st-icon {
+  filter: drop-shadow(0 0 16px var(--gold));
+}
+.station.goal.reached .st-title {
+  color: var(--gold);
+}
+.path-empty {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- characters ---------- */
+.dchar-head {
+  margin: 26px 0 14px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.dchar-head h2 {
+  margin: 0;
+  font-size: 17px;
+}
+.dchar-tools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dchar-tools .dirbtn {
+  min-width: 40px;
+  padding-inline: 12px;
+}
+.dchars {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+.dchar {
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.dchar:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+.dchar.selected {
+  border-color: var(--gold);
+  box-shadow:
+    0 12px 40px #0006,
+    0 0 26px color-mix(in srgb, var(--purple) 50%, transparent);
+}
+.dchar-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dchar-icon {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  overflow: hidden;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--purple) 70%, #000), color-mix(in srgb, var(--panel2), var(--purple) 30%));
+  border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+}
+.dchar-name {
+  flex: 1;
+  min-width: 0;
+}
+.dchar-name h3 {
+  margin: 0;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dchar-name small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.dchar-lv {
+  font-size: 26px;
+  background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--gold), var(--purple) 40%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+.dchar-xp {
+  margin: 12px 0 8px;
+  font-size: 12px;
+  color: #d8d4ee;
+}
+.dchar-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+.dchar-foot small {
+  color: var(--muted);
+}
+.dchar-edit {
+  background: color-mix(in srgb, var(--gold2) 80%, #000);
+  color: var(--on, #fff);
+  border-radius: 12px;
+  padding: 7px 18px;
+  font-size: 12px;
+}
+
+.activity-card {
+  margin-top: 26px;
+}
+.activity-card .path-head {
+  margin-bottom: 12px;
+}
+
+/* ---------- shell: sidebar + top bar in the same style ---------- */
+.sidebar {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg), #000 30%), var(--bg));
+  border-left: 1px solid color-mix(in srgb, var(--purple) 25%, var(--line));
+  padding: 26px 16px;
+}
+.brand {
+  flex-direction: column;
+  text-align: center;
+  gap: 8px;
+  padding: 4px 8px 26px;
+}
+.sidebar .brandmark {
+  width: 86px;
+  height: 86px;
+  background: transparent !important;
+  box-shadow: none;
+}
+.sidebar .logo {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gold), #fff 35%), var(--gold2));
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--purple) 80%, transparent));
+}
+.brand b {
+  font-size: 17px;
+}
+.nav-label {
+  display: none;
+}
+.side-bottom .nav-label {
+  display: block;
+}
+.nav {
+  gap: 8px;
+}
+.nav button {
+  padding: 13px 16px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+.nav button span {
+  font-size: 20px;
+}
+.nav button:hover {
+  background: color-mix(in srgb, var(--purple) 16%, transparent);
+  box-shadow: none;
+}
+.nav button.active {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--purple) 40%, transparent), color-mix(in srgb, var(--gold2) 85%, #000));
+  border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--purple) 45%, transparent);
+  color: #fff;
+}
+.profile-switch {
+  background: color-mix(in srgb, var(--panel) 75%, transparent);
+  border-color: color-mix(in srgb, var(--purple) 38%, var(--line));
+  border-radius: 16px;
+}
+.avatar {
+  overflow: hidden;
+}
+.topbar {
+  height: var(--topbar-h);
+  margin-bottom: 12px;
+  padding-block: 0;
+  background: color-mix(in srgb, var(--bg) 28%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 0;
+}
+.topbar .top-actions {
+  background: color-mix(in srgb, var(--panel) 60%, transparent);
+  border: 1px solid color-mix(in srgb, var(--purple) 35%, var(--line));
+  border-radius: 999px;
+  padding: 4px 6px 4px 12px;
+  gap: 10px;
+}
+.topbar .top-actions .ghostbtn {
+  margin: 0;
+  border-radius: 999px;
+}
+@media (min-width: 951px) {
+  .collapsed .sidebar .brandmark {
+    width: 46px;
+    height: 46px;
+  }
+  .collapsed .brand {
+    padding-bottom: 20px;
+  }
+  .collapsed .nav button.active {
+    background: color-mix(in srgb, var(--gold) 18%, transparent);
+  }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .dash-top {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .dash-art-space {
+    display: none;
+  }
+  .hero-art-char {
+    width: 70%;
+    opacity: 0.45;
+  }
+}
+@media (max-width: 700px) {
+  .dstats {
+    grid-template-columns: 1fr;
+  }
+  .dstat {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 14px;
+    align-items: center;
+  }
+  .dstat strong {
+    margin: 0;
+    font-size: 28px;
+    text-align: left;
+  }
+  .dstat small {
+    grid-column: 1 / -1;
+  }
+  .dprofile-main {
+    flex-wrap: wrap;
+  }
+  .dprofile-level {
+    text-align: right;
+    width: 100%;
+  }
+  .dprofile-level b {
+    font-size: 32px;
+  }
+  .hero-art {
+    height: 460px;
+  }
+}

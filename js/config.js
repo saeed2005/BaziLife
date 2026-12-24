@@ -4,7 +4,10 @@
  * Each person sees their own ID in Settings → "شناسه حساب" after registering.
  * NOTE: this only shows/hides the players page. Real protection is firestore.rules.
  */
-const OWNER_IDS = [];
+const OWNER_IDS = [
+  "pg3oBCi4zlVGWR2lLywHXhj5nLe2", // saeed
+  "1I15Uij8K8dtCzMM7ai8HJzrzrr2", // mohammad
+];
 
 /* Firebase project (these values are public by design; access is controlled by firestore.rules). */
 const firebaseConfig = {

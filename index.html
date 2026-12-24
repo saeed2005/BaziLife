@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/pages.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
     <link rel="stylesheet" href="css/auth.css" />
     <link rel="stylesheet" href="css/themes.css" />
   </head>
@@ -91,7 +92,9 @@
           </div>
           <p class="auth-error" id="authError" role="alert"></p>
           <button class="primary" id="authSubmit" disabled>در حال اتصال…</button>
-          <p class="auth-note">🔒 رمزت امن ذخیره می‌شود. آن را یادت نگه‌دار؛ بازیابی خودکار ندارد.</p>
+          <p class="auth-note">
+            🔒 رمزت امن ذخیره می‌شود. آن را یادت نگه‌دار؛ بازیابی خودکار ندارد.
+          </p>
         </form>
       </div>
     </div>
@@ -103,12 +106,12 @@
         </div>
         <div class="nav-label">منوی اصلی</div>
         <nav class="nav">
-          <button class="active" data-page="dashboard"><span>◈</span>داشبورد</button>
-          <button data-page="missions"><span>⚔</span>مأموریت‌ها</button>
-          <button data-page="shop"><span>♜</span>فروشگاه</button>
+          <button class="active" data-page="dashboard"><span>🏠</span>داشبورد</button>
+          <button data-page="missions"><span>⚔️</span>مأموریت‌ها</button>
+          <button data-page="shop"><span>🛒</span>فروشگاه</button>
           <button data-page="profiles" id="navProfiles" hidden>
-            <span>♙</span>مدیریت بازیکن‌ها</button
-          ><button data-page="settings"><span>⚙</span>تنظیمات</button>
+            <span>👥</span>مدیریت بازیکن‌ها</button
+          ><button data-page="settings"><span>⚙️</span>تنظیمات</button>
         </nav>
         <div class="side-bottom">
           <div class="nav-label">بازیکن فعال</div>
@@ -138,77 +141,86 @@
         </header>
 
         <section class="page active" id="page-dashboard">
-          <div class="grid stats">
-            <div class="stat" style="--glow: var(--purple)">
-              <div class="stat-top"><span>XP کل</span><span class="stat-icon">⭐</span></div>
-              <strong id="statXP">0</strong><small>XP کسب‌شده</small>
-            </div>
-            <div class="stat" style="--glow: var(--gold)">
-              <div class="stat-top"><span>موجودی سکه</span><span class="stat-icon">💰</span></div>
-              <strong id="statCoins">0</strong><small>قابل خرج کردن</small>
-            </div>
-            <div class="stat" style="--glow: #70d6a1">
-              <div class="stat-top"><span>استریک کلی</span><span class="stat-icon">🔥</span></div>
-              <strong id="statStreak">0 روز</strong
-              ><small id="streakMultiplier">ضریب سکه ×1.0</small>
-            </div>
+          <!-- Hero artwork: drop assets/hero-bg.jpg and assets/hero-character.png to replace the placeholder -->
+          <div class="hero-art" id="heroArt" aria-hidden="true">
+            <div class="hero-art-bg" id="heroArtBg"></div>
+            <div class="hero-art-char" id="heroArtChar"></div>
           </div>
-          <div class="hero">
-            <div class="hero-main">
-              <div class="hero-content">
-                <div class="big-avatar" id="heroAvatar">🧙</div>
-                <div>
-                  <div class="hero-name" id="heroName">محمد</div>
-                  <div class="hero-sub">هر مأموریت، یک قدم به نسخه بهتر تو.</div>
+          <div class="dash-top">
+            <div class="dash-info">
+              <div class="dstats">
+                <div class="dstat" style="--glow: var(--purple)">
+                  <div class="dstat-head"><span class="dstat-icon">⭐</span><span>XP کل</span></div>
+                  <strong id="statXP">0</strong><small>XP کسب‌شده</small>
                 </div>
-                <div class="hero-level">
-                  <div class="eyebrow">پروفایل بازیکن</div>
-                  <b id="heroLevel"></b>
+                <div class="dstat" style="--glow: var(--gold)">
+                  <div class="dstat-head"><span class="dstat-icon">💰</span><span>موجودی سکه</span></div>
+                  <strong id="statCoins">0</strong><small>قابل خرج کردن</small>
+                </div>
+                <div class="dstat" style="--glow: #ff9a4d">
+                  <div class="dstat-head"><span class="dstat-icon">🔥</span><span>استریک کل</span></div>
+                  <strong id="statStreak">0 روز</strong
+                  ><small id="streakMultiplier">ضریب سکه ×1.0</small>
                 </div>
               </div>
-              <div class="hero-progress">
-                <div class="progress-head">
-                  <span>پیشرفت تا لول بعدی</span><span id="heroProgressText">0 / 100 XP</span>
+              <div class="dprofile">
+                <div class="dprofile-main">
+                  <div class="dprofile-avatar" id="heroAvatar">🧙</div>
+                  <div class="dprofile-info">
+                    <div class="dprofile-name" id="heroName">محمد</div>
+                    <div class="dprofile-sub">هر مأموریت، یک قدم به نسخه بهتر تو.</div>
+                  </div>
+                  <div class="dprofile-level">
+                    <span>پروفایل بازیکن</span>
+                    <b id="heroLevel"></b>
+                  </div>
                 </div>
-                <div class="bar"><i id="heroBar" style="width: 0%"></i></div>
+                <div class="dprofile-progress">
+                  <div class="progress-head">
+                    <span>پیشرفت تا لول بعدی</span><span id="heroProgressText">0 / 100 XP</span>
+                  </div>
+                  <div class="bar"><i id="heroBar" style="width: 0%"></i></div>
+                </div>
               </div>
             </div>
+            <div class="dash-art-space"></div>
           </div>
-          <div class="section-head">
+
+          <div class="path-card">
+            <div class="path-head">
+              <div>
+                <h2>مأموریت‌های امروز</h2>
+                <p>هر فعالیت، مسیر متفاوتی برای رشد توست.</p>
+              </div>
+              <button class="pill" onclick="showPage('missions')">همه مأموریت‌ها ←</button>
+            </div>
+            <div class="path-scroll"><div class="path" id="dashMissions"></div></div>
+          </div>
+
+          <div class="section-head dchar-head">
             <div>
               <h2>شخصیت‌های من</h2>
               <p>هر شخصیت، مسیر متفاوتی برای رشد توست.</p>
             </div>
-            <div class="top-actions">
-              <select id="charSort" class="theme-select">
+            <div class="dchar-tools">
+              <select id="charSort" class="pill">
                 <option value="default">ترتیب ساخت</option>
                 <option value="xp">XP</option>
                 <option value="name">نام</option></select
-              ><button class="iconbtn dirbtn" id="charSortDir"></button
-              ><button class="linkbtn" id="addCharacter">＋ شخصیت جدید</button>
+              ><button class="pill dirbtn" id="charSortDir"></button
+              ><button class="pill" id="addCharacter">＋ شخصیت جدید</button>
             </div>
           </div>
-          <div class="grid char-grid" id="characterGrid"></div>
-          <div class="grid two-col" style="margin-top: 20px">
-            <div class="card">
-              <div class="section-head" style="margin: 0 0 13px">
-                <div>
-                  <h2>مأموریت‌های شخصیت فعال</h2>
-                  <p>کارهای آماده برای انجام</p>
-                </div>
-                <button class="linkbtn" onclick="showPage('missions')">همه مأموریت‌ها ←</button>
+          <div class="dchars" id="characterGrid"></div>
+
+          <div class="path-card activity-card">
+            <div class="path-head">
+              <div>
+                <h2>آخرین دستاوردها</h2>
+                <p>رد پای پیشرفت تو</p>
               </div>
-              <div class="mission-list" id="dashMissions"></div>
             </div>
-            <div class="card">
-              <div class="section-head" style="margin: 0 0 13px">
-                <div>
-                  <h2>آخرین دستاوردها</h2>
-                  <p>رد پای پیشرفت تو</p>
-                </div>
-              </div>
-              <div id="activityList"></div>
-            </div>
+            <div id="activityList"></div>
           </div>
         </section>
 

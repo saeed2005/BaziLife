@@ -14,7 +14,7 @@ function renderShell() {
     xp = totalXP(p),
     lv = progress(xp);
   document.getElementById("sideName").textContent = p.name;
-  document.getElementById("sideAvatar").textContent = p.avatar;
+  document.getElementById("sideAvatar").innerHTML = iconHTML(p.avatar);
   document.getElementById("sideLevel").innerHTML = `<bdi>لول ${lv.l}</bdi> · ${xpt(xp)}`;
   document.getElementById("pageTitle").textContent = {
     dashboard: "داشبورد بازیکن",

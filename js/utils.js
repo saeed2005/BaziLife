@@ -20,3 +20,9 @@ const ratio = (v) => `<bdi dir="ltr">${fmt(v.cur)}/${fmt(v.need)}XP</bdi>`,
   xpt = (n, pre = "") => `<bdi dir="ltr">${pre}${fmt(n)} XP</bdi>`,
   mf = (n) => String(+n.toFixed(2));
 const $ = (id) => document.getElementById(id);
+/* Emoji or image: a value like "assets/avatars/x.png" (or http/data URL) is drawn as <img>, anything else as text. */
+function iconHTML(v) {
+  return /^(assets\/|https?:|data:image\/)/.test(v || "")
+    ? `<img src="${esc(v)}" alt="" />`
+    : esc(v);
+}

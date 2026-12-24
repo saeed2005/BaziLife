@@ -9,7 +9,7 @@ function renderDashboard() {
   document.getElementById("statCoins").textContent = fmt(co);
   document.getElementById("statStreak").textContent = st.count + " روز";
   document.getElementById("streakMultiplier").textContent = "ضریب سکه ×" + mf(st.multiplier);
-  document.getElementById("heroAvatar").textContent = p.avatar;
+  document.getElementById("heroAvatar").innerHTML = iconHTML(p.avatar);
   document.getElementById("heroName").textContent = p.name;
   document.getElementById("heroLevel").textContent = "لول " + lv.l;
   document.getElementById("heroProgressText").innerHTML = ratio(lv);
@@ -26,20 +26,10 @@ function renderDashboard() {
       .map((c) => {
         let x = charXP(p, c.id),
           v = progress(x, "char");
-        return `<div class="char-card ${c.id === p.active ? "selected" : ""}" onclick="selectChar('${c.id}')"><div class="char-top"><div class="char-icon">${esc(c.icon)}</div><div><h3>${esc(c.name)}${c.id === p.active ? '<span class="tag gold">فعال</span>' : ""}</h3><small>${esc(c.desc || "")}</small></div><b class="char-lv" >لول ${v.l}</b></div><div class="char-meta"><span>XP کل</span>${xpt(x)}</div><div class="bar"><i style="width:${v.pct}%"></i></div><div style="display:flex;justify-content:space-between;margin-top:11px"><small class="muted">${ratio(v)}</small><button class="linkbtn" onclick="event.stopPropagation();editCharacter('${c.id}')">ویرایش</button></div></div>`;
+        return `<div class="dchar ${c.id === p.active ? "selected" : ""}" onclick="selectChar('${c.id}')"><div class="dchar-top"><div class="dchar-icon">${iconHTML(c.icon)}</div><div class="dchar-name"><h3>${esc(c.name)}${c.id === p.active ? '<span class="tag gold">فعال</span>' : ""}</h3><small>${esc(c.desc || "")}</small></div><b class="dchar-lv">لول ${v.l}</b></div><div class="dchar-xp">${xpt(x)}</div><div class="bar"><i style="width:${v.pct}%"></i></div><div class="dchar-foot"><small>${ratio(v)}</small><button class="dchar-edit" onclick="event.stopPropagation();editCharacter('${c.id}')">ویرایش</button></div></div>`;
       })
       .join("") || '<div class="empty">هنوز شخصیتی نساخته‌ای.</div>';
-  let tasks = p.missions.filter((m) => m.char === p.active && m.type !== "once");
-  document.getElementById("dashMissions").innerHTML = tasks.length
-    ? tasks
-        .map((m) => {
-          let n = doneCount(p, m),
-            rep = m.type === "repeat",
-            done = !rep && n > 0;
-          return `<div class="mission-row"><button class="mission-check ${done ? "done" : ""}" title="${done ? "لغو انجام" : "انجام شد"}" onclick="${done ? "undoMission" : "completeMission"}('${m.id}')">✓</button><div class="mission-info"><b>${esc(m.title)}</b><small>${rep ? `قابل تکرار · امروز ${n} بار` : esc(m.freq)}</small></div>${rep && n ? `<button class="smallbtn" onclick="undoMission('${m.id}')">↩ لغو</button>` : ""}<span class="reward-xp">${xpt(m.xp, "+")}</span></div>`;
-        })
-        .join("")
-    : '<div class="empty">برای این شخصیت مأموریتی وجود ندارد.</div>';
+  renderPath(p);
   let recent = [...p.events].reverse().slice(0, 5);
   document.getElementById("activityList").innerHTML = recent.length
     ? recent
@@ -50,6 +40,72 @@ function renderDashboard() {
         .join("")
     : '<div class="empty">هنوز دستاوردی ثبت نشده. اولین مأموریت را انجام بده!</div>';
 }
+/* Today's missions drawn as a winding path of stations (start gift → missions → goal flag). */
+const PATH_ICONS = ["📖", "🏋️", "🧘", "🎯", "💡", "✍️", "🧠", "⚡"];
+function renderPath(p) {
+  const tasks = p.missions.filter((m) => m.char === p.active && m.type !== "once"),
+    N = tasks.length + 2,
+    X = (i) => 100 * (1 - (i + 0.5) / N), // station 0 sits on the right (RTL)
+    Y = (i) => 118 + 22 * Math.sin(i * 1.25),
+    pts = Array.from({ length: N }, (_, i) => [X(i) * 10, Y(i)]);
+  let d = `M1000 ${pts[0][1]} L${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < N; i++) {
+    const [x0, y0] = pts[i - 1],
+      [x1, y1] = pts[i],
+      xm = (x0 + x1) / 2;
+    d += ` C${xm} ${y0} ${xm} ${y1} ${x1} ${y1}`;
+  }
+  d += ` L0 ${pts[N - 1][1]}`;
+  const at = (i) => `left:${X(i)}%;top:${Y(i) - 59}px`,
+    station = (i, cls, icon, title, extra = "", tag = "div", attrs = "") =>
+      `<${tag} class="station ${cls}" style="${at(i)}" ${attrs}>${extra}<div class="st-icon">${icon}</div><div class="st-base"></div><div class="st-title">${title}</div></${tag}>`;
+  let allDone = tasks.length > 0,
+    html = station(0, "start", "🎁", "شروع");
+  tasks.forEach((m, k) => {
+    const n = doneCount(p, m),
+      rep = m.type === "repeat",
+      done = n > 0;
+    if (!done) allDone = false;
+    const badge = done ? `<span class="st-check">${rep && n > 1 ? "×" + n : "✓"}</span>` : "",
+      undo =
+        rep && n
+          ? `<span class="st-undo" role="button" title="لغو یک بار" onclick="event.stopPropagation();undoMission('${m.id}')">↩</span>`
+          : "";
+    html += station(
+      k + 1,
+      done ? "done" : "",
+      m.icon || PATH_ICONS[k % PATH_ICONS.length],
+      `<span class="st-name">${esc(m.title)}</span><small>${xpt(m.xp, "+")}</small>`,
+      badge + undo,
+      "button",
+      `type="button" title="${done && !rep ? "لغو انجام" : "انجام شد"}" onclick="${done && !rep ? "undoMission" : "completeMission"}('${m.id}')"`,
+    );
+  });
+  html += station(N - 1, allDone ? "goal reached" : "goal", "🚩", "هدف امروز");
+  document.getElementById("dashMissions").innerHTML =
+    `<div class="path-inner" style="min-width:${N * 104}px"><svg viewBox="0 0 1000 230" preserveAspectRatio="none" aria-hidden="true"><path class="glow" d="${d}" vector-effect="non-scaling-stroke"/><path class="line" d="${d}" vector-effect="non-scaling-stroke"/></svg>${html}${tasks.length ? "" : '<div class="path-empty">برای این شخصیت مأموریتی وجود ندارد.</div>'}</div>`;
+}
+
+/* Use artwork if present (assets/hero-bg.* and assets/hero-character.*), otherwise the CSS placeholder stays. */
+function probeArt() {
+  const load = (layer, list, cls) => {
+    if (!list.length) return;
+    const img = new Image();
+    img.onload = () => {
+      document.getElementById(layer).style.backgroundImage = `url("${list[0]}")`;
+      document.getElementById("heroArt").classList.add(cls);
+    };
+    img.onerror = () => load(layer, list.slice(1), cls);
+    img.src = list[0];
+  };
+  load("heroArtBg", ["jpg", "webp", "png", "jpeg"].map((e) => "assets/hero-bg." + e), "has-bg");
+  load(
+    "heroArtChar",
+    ["png", "webp", "jpg"].map((e) => "assets/hero-character." + e),
+    "has-char",
+  );
+}
+probeArt();
 function selectChar(id) {
   let p = player();
   if (!char(p, id)) return;

@@ -3,7 +3,7 @@ function renderProfiles() {
   document.getElementById("profileList").innerHTML = state.profiles
     .map(
       (p) =>
-        `<div class="card profile-card"><div class="avatar">${esc(p.avatar)}</div><div class="grow"><h3>${esc(p.name)} ${p.id === state.current ? '<span class="tag green">فعال</span>' : ""}</h3><small><bdi>لول ${progress(totalXP(p)).l}</bdi> · ${xpt(totalXP(p))} · <bdi>${fmt(coins(p))} سکه</bdi></small></div><div style="display:grid;gap:6px"><button class="smallbtn success" onclick="switchTo('${p.id}')">${p.id === state.current ? "بازیکن فعلی" : "انتخاب"}</button><button class="smallbtn" onclick="editProfile('${p.id}')">ویرایش</button></div></div>`,
+        `<div class="card profile-card"><div class="avatar">${iconHTML(p.avatar)}</div><div class="grow"><h3>${esc(p.name)} ${p.id === state.current ? '<span class="tag green">فعال</span>' : ""}</h3><small><bdi>لول ${progress(totalXP(p)).l}</bdi> · ${xpt(totalXP(p))} · <bdi>${fmt(coins(p))} سکه</bdi></small></div><div style="display:grid;gap:6px"><button class="smallbtn success" onclick="switchTo('${p.id}')">${p.id === state.current ? "بازیکن فعلی" : "انتخاب"}</button><button class="smallbtn" onclick="editProfile('${p.id}')">ویرایش</button></div></div>`,
     )
     .join("");
 }
